@@ -1,11 +1,28 @@
-theme = Dark+
-
-# typography
+background = #000
+bell-features = no-system,no-audio,no-attention,no-title,no-border
+cursor-style = bar
+cursor-style-blink = true
 font-family = "Hasklig"
+font-size = 14
 font-thicken = true
 font-thicken-strength = 1
-
-# aesthetics
-background-opacity = 0.85
-background-blur = 10
-background = #000000
+keybind = alt+backspace=text:\x1b\x7f
+keybind = alt+delete=esc:d
+keybind = alt+left=csi:1;3D
+keybind = alt+right=csi:1;3C
+keybind = delete=text:\x04
+keybind = super+backspace=text:\x15
+keybind = super+left=previous_tab
+keybind = super+left=text:\x01
+keybind = super+right=next_tab
+keybind = super+right=text:\x05
+macos-option-as-alt = true
+shell-integration-features = no-cursor,no-title
+split-divider-color = #333
+theme = Dark+
+unfocused-split-fill = #333
+unfocused-split-opacity = 0.66
+window-height = 100
+window-theme = system
+window-width = 120
+working-directory = ~/tmp/
