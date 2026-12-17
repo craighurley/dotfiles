@@ -6,7 +6,7 @@ echo "$(basename "$0") starting."
 backup="$HOME/.dotfiles_backup"
 directory="$HOME/Projects/dotfiles/dotfiles"
 home_files=$(find "$directory" -maxdepth 1 -type f)
-config_files=$(find "$directory/.config" -maxdepth 1 -type f)
+config_files=$(find "$directory/.config" -type f)
 
 # make directories
 [[ ! -d "$backup" ]] && mkdir -p "$backup"
@@ -17,7 +17,8 @@ function do_dotfiles() {
     # move existing dotfiles to backup, then create symlinks from directory to ~
     # shellcheck disable=SC2068
     for h in ${home_files[@]} ; do
-        if [[ -f "$HOME/$(basename "$h")" ]] ; then
+        # skip existing symlinks so re-runs don't move previous links into the backup
+        if [[ -f "$HOME/$(basename "$h")" && ! -L "$HOME/$(basename "$h")" ]] ; then
             echo "Moving $HOME/$(basename "$h") to $backup"
             mv -n "$HOME/$(basename "$h")" "$backup"/
         fi
@@ -27,15 +28,20 @@ function do_dotfiles() {
 }
 
 function do_configfiles() {
-    # move existing config dotfiles to config_backup, then create symlinks from directory to ~/.config
+    # move existing config files to backup, then create symlinks from directory to ~/.config
+    # files are linked individually so apps can keep untracked state alongside them in ~/.config
     # shellcheck disable=SC2068
     for c in ${config_files[@]} ; do
-        if [[ -f "$HOME/.config/$(basename "$c")" ]] ; then
-            echo "Moving $HOME/.config/$(basename "$c") to $backup/.config"
-            mv -n "$HOME/.config/$(basename "$c")" "$backup/.config"/
+        rel="${c#"$directory/.config/"}"
+        target="$HOME/.config/$rel"
+        mkdir -p "$(dirname "$target")"
+        if [[ -f "$target" && ! -L "$target" ]] ; then
+            echo "Moving $target to $backup/.config/$rel"
+            mkdir -p "$(dirname "$backup/.config/$rel")"
+            mv -n "$target" "$backup/.config/$rel"
         fi
-        echo "Symlinking $c to $HOME/.config/$(basename "$c")"
-        ln -f -s "$c" "$HOME/.config/$(basename "$c")"
+        echo "Symlinking $c to $target"
+        ln -f -s "$c" "$target"
     done
 }
 
