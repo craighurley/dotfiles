@@ -50,6 +50,9 @@ setopt INC_APPEND_HISTORY
 #
 bindkey -e
 
+no-op() { return 0; }
+zle -N no-op
+
 # Use already typed to search history
 bindkey "^[[A" history-beginning-search-backward
 bindkey "^[[B" history-beginning-search-forward
@@ -59,19 +62,44 @@ bindkey ^R history-incremental-search-backward
 bindkey "^K" kill-line
 bindkey "^U" backward-kill-line
 
-# Delete
-bindkey "^[[3~" delete-char
+# # Delete
+# bindkey "^[[3~" delete-char
+bindkey '^[[3;3~' kill-word
 
 # Home/end
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
 
-# Option left/right
-bindkey "^[b" backward-word
-bindkey "^[f" forward-word
-# Unbind
-bindkey "\C-n" self-insert
-bindkey "\C-p" self-insert
+# Unbind shift left/right
+bindkey '^[[1;2D' no-op
+bindkey '^[[1;2C' no-op
+
+# Unbind shift+alt -
+bindkey '^[_' no-op
+
+# page up/down
+# bindkey '^[[5~' up-history
+# bindkey '^[[6~' down-history
+bindkey '^[[5~' history-search-backward
+bindkey '^[[6~' history-search-forward
+
+# Terminal
+# Unbind option up/down
+bindkey '^[^[[A' no-op
+bindkey '^[^[[B' no-op
+
+# Unbind F12
+bindkey '^[[24~' no-op
+
+# ghostty
+# Unbind option up/down
+bindkey '^[[1;3A' no-op
+bindkey '^[[1;3B' no-op
+
+# VS Code integrated terminal
+# Unbind option up/down
+bindkey '^[[1;5A' no-op
+bindkey '^[[1;5B' no-op
 
 # Place cursor at the end of the line after searching through history
 for direction (up down) {
