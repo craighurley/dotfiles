@@ -28,7 +28,6 @@ brew install    aspell \
                 commitlint \
                 diffr \
                 direnv \
-                docker/tap/sbx \
                 gh \
                 gitleaks \
                 glab \
