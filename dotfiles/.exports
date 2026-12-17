@@ -12,6 +12,9 @@ export HISTCONTROL=ignoreboth:erasedups
 export HISTIGNORE="clear:c:history:h:exit:e"
 export HISTORY_IGNORE="clear|c|history|h|exit|e"
 
+# zellij
+export ZELLIJ_NESTED_MAX_UNACKED_ANNOUNCES=0
+
 # docker images
 export DOCKER_CLI_HINTS=false
 export DOCKER_AWS_CLI_VERSION=latest

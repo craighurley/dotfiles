@@ -9,6 +9,7 @@ fi
 pathprepend "$HOME/.local/bin"
 pathprepend "$HOME/bin"
 pathprepend "$HOME/go/bin"
+pathprepend "$HOME/.docker/bin"
 
 # # oracle sqlplus
 # pathappend "$HOME/Applications/Oracle/instaclient"
