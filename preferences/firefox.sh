@@ -5,7 +5,7 @@
 ###############################################################################
 
 # HACK: open firefox to create the default profile
-if [[ -f "/Applications/Firefox.app" ]] ; then
+if [[ -d "/Applications/Firefox.app" ]] ; then
     open /Applications/Firefox.app &
     sleep 5
 fi
