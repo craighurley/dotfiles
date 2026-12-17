@@ -49,9 +49,6 @@ A collection of scripts to bootstrap a clean install of macOS.
    # Create useful directories.
    ~/Projects/dotfiles/directories.sh
 
-   # Copy templates to ~. These files don't really belong in version control, hence they are not symlinked.
-   ~/Projects/dotfiles/templates.sh
-
    # Configure sensible defaults in macOS.
    ~/Projects/dotfiles/macos.sh
 
@@ -73,7 +70,7 @@ A collection of scripts to bootstrap a clean install of macOS.
    # Install go tools.
    ~/Projects/dotfiles/go.sh
 
-   # Create template files.
+    # Copy templates to ~. These files don't really belong in version control, hence they are not symlinked.
    ~/Projects/dotfiles/templates.sh
    ```
 

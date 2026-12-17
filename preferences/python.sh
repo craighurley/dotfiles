@@ -4,9 +4,10 @@
 # python
 ###############################################################################
 
-vlatest=$(pyenv install --list | grep -E "^\s*[0-9]+\.[0-9]+\.[0-9]+\s*$" | tail -1)
 
 if [[ -f $(brew --prefix)/bin/pyenv ]] ; then
+    vlatest=$(pyenv install --list | grep -E "^\s*[0-9]+\.[0-9]+\.[0-9]+\s*$" | tail -1)
+
     eval "$(pyenv init -)"
     # shellcheck disable=SC2086
     pyenv install --skip-existing $vlatest

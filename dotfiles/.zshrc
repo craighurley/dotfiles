@@ -130,7 +130,7 @@ if [[ -f $(command -v direnv) ]] ; then
 fi
 
 # ruff completion
-if [[ -f $(command -v direnv) ]] ; then
+if [[ -f $(command -v ruff) ]] ; then
     eval "$(ruff generate-shell-completion zsh)"
 fi
 
